@@ -1,0 +1,33 @@
+# Continuous Delivery: pushing a version tag (e.g. v1.0.0) runs the tests again
+# and publishes a GitHub Release with a ready-to-download source package.
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Tests must pass before anything is released
+        run: |
+          coverage run manage.py test
+          coverage report
+      - name: Build the release package
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix="student-task-manager-${GITHUB_REF_NAME}/" -o "dist/student-task-manager-${GITHUB_REF_NAME}.zip" "${GITHUB_REF_NAME}"
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/*.zip --title "Student Task Manager ${GITHUB_REF_NAME}" --notes-file docs/06-delivery/releases/RELEASE_NOTES.md

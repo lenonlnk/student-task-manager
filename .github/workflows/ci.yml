@@ -1,0 +1,112 @@
+# Continuous Integration: every push and pull request is linted, tested on three
+# Python versions, tested against MySQL, and the board is tested in a real browser.
+# A pull request into develop/main can only be merged when all jobs are green
+# (branch protection, see docs/05-engineering/git-workflow.md).
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "feature/**", "fix/**"]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint & format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }}, SQLite)
+    needs: lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - name: Django system checks
+        run: python manage.py check
+      - name: Migrations are committed
+        run: python manage.py makemigrations --check --dry-run
+      - name: Unit, integration, security, performance and acceptance tests
+        run: coverage run manage.py test --verbosity 2
+      - name: Coverage gate (fails below 90 %)
+        run: coverage report
+      - name: Coverage HTML report
+        if: matrix.python-version == '3.13'
+        run: coverage html
+      - uses: actions/upload-artifact@v7
+        if: matrix.python-version == '3.13'
+        with:
+          name: coverage-report
+          path: htmlcov/
+
+  mysql:
+    name: Tests on MySQL 8.4
+    needs: lint
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: student_tasks
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    env:
+      DB_ENGINE: mysql
+      DB_NAME: student_tasks
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y pkg-config default-libmysqlclient-dev
+      - run: pip install -r requirements-dev.txt -r requirements-mysql.txt
+      - run: python manage.py migrate
+      - run: python manage.py test
+
+  e2e:
+    name: Browser end-to-end test (Chromium)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements-dev.txt -r requirements-e2e.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python manage.py test tasks.tests.test_e2e_browser --verbosity 2
+        env:
+          E2E: "1"

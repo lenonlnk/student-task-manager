@@ -1,0 +1,10 @@
+# Line endings: text files are stored with LF in the repository.
+# Windows scripts always get CRLF and shell scripts always get LF on checkout,
+# whatever line-ending option was chosen when Git was installed.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

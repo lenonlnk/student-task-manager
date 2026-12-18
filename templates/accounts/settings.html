@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Settings</h1>
+    <p>Your personal Kanban policies. They are used by the board and the dashboard.</p>
+  </div>
+</div>
+<div class="panel form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      {% include "partials/form_field.html" with field=form.wip_limit %}
+      {% include "partials/form_field.html" with field=form.weekly_capacity_hours %}
+    </div>
+    <p class="small muted" style="margin-top:14px">
+      <strong>Why a WIP limit?</strong> Starting many tasks at once means none of them gets finished.
+      Limiting work in progress shortens the time from “started” to “done” (cycle time).
+    </p>
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% url 'password_change' %}">Change password</a>
+      <button class="btn btn-primary" type="submit">Save settings</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

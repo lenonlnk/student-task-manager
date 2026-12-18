@@ -1,0 +1,11 @@
+flowchart LR
+  push["git push or<br/>pull request"] --> lint["Lint and format<br/>ruff"]
+  lint --> test["Tests on Python<br/>3.10, 3.12, 3.13<br/>coverage gate 90%"]
+  lint --> mysql["Tests on<br/>MySQL 8.4"]
+  test --> e2e["Browser E2E<br/>Playwright"]
+  e2e --> gate{"all jobs<br/>green?"}
+  mysql --> gate
+  gate -- yes --> merge["merge allowed<br/>branch protection"]
+  gate -- no --> fix["fix on the<br/>feature branch"]
+  merge --> tag["tag v1.x.y"]
+  tag --> rel["Release workflow:<br/>tests + GitHub Release"]

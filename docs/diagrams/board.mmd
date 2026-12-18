@@ -1,0 +1,6 @@
+flowchart LR
+  B["Backlog<br/>ordered by PO"] --> R["Ready<br/>Definition of Ready met"]
+  R --> IP["In progress<br/>WIP limit 2"]
+  IP --> RV["Verify / review<br/>WIP limit 2"]
+  RV --> DN["Done<br/>Definition of Done met"]
+  IP -. "blocked: flag + note" .-> IP

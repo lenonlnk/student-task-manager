@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Calendar — {{ month_start|date:"F Y" }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ month_start|date:"F Y" }}</h1>
+    <p>Deadlines by day. Click “+” on a day to add a task due that day.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{% url 'calendar_month' prev_month.year prev_month.month %}" aria-label="Previous month"><svg class="icon"><use href="#i-left"/></svg>{{ prev_month|date:"M" }}</a>
+    <a class="btn" href="{% url 'calendar' %}">Today</a>
+    <a class="btn" href="{% url 'calendar_month' next_month.year next_month.month %}" aria-label="Next month">{{ next_month|date:"M" }}<svg class="icon"><use href="#i-right"/></svg></a>
+    <a class="btn btn-primary" href="{% url 'export_ics' %}"><svg class="icon"><use href="#i-download"/></svg>Add to my calendar (.ics)</a>
+  </div>
+</div>
+
+<div class="panel cal" role="table" aria-label="Deadlines in {{ month_start|date:'F Y' }}">
+  <div class="cal-head" role="row">{% for d in weekdays %}<div role="columnheader">{{ d }}</div>{% endfor %}</div>
+  {% for week in grid %}
+  <div class="cal-week" role="row">
+    {% for day in week %}
+    <div class="cal-day{% if not day.in_month %} out{% endif %}{% if day.is_today %} today{% endif %}" role="cell">
+      <div class="cal-num">
+        <span{% if day.is_today %} aria-label="Today"{% endif %}>{{ day.date.day }}</span>
+        {% if day.date >= today %}<a class="cal-add" href="{% url 'task_create' %}?due_date={{ day.date|date:'Y-m-d' }}" aria-label="Add a task due {{ day.date|date:'j F' }}">+</a>{% endif %}
+      </div>
+      {% for task in day.tasks %}
+        <a class="cal-task{% if task.is_done %} done{% elif task.is_overdue %} overdue{% endif %}" href="{{ task.get_absolute_url }}"
+           style="--card-color: {% if task.subject %}{{ task.subject.color }}{% else %}#cfd5e1{% endif %}"
+           title="{{ task.title }}{% if task.subject %} · {{ task.subject.name }}{% endif %} · {{ task.get_status_display }}">{% if task.is_overdue %}<span aria-hidden="true">! </span>{% endif %}{{ task.title }}{% if task.is_done %}<span class="sr-only"> (done)</span>{% elif task.is_overdue %}<span class="sr-only"> (overdue)</span>{% endif %}</a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

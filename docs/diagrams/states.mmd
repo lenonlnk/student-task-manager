@@ -1,0 +1,12 @@
+stateDiagram-v2
+  direction LR
+  state "To do" as todo
+  state "In progress" as doing
+  state "Done" as done
+  [*] --> todo : create task
+  todo --> doing : start (only if WIP below limit)
+  doing --> todo : move back
+  doing --> done : finish
+  todo --> done : finish directly
+  done --> todo : re-open
+  done --> doing : restart (WIP checked)

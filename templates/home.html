@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Plan your semester{% endblock %}
+{% block public_content %}
+<section class="hero">
+  <div>
+    <h1>Plan your semester.<br>Finish what matters.</h1>
+    <p class="lead">Student Task Manager keeps every assignment, lab, exam and project deadline in one place, organised by subject, with a Kanban board that stops you from starting too many things at once.</p>
+    <div class="page-actions">
+      <a class="btn btn-primary" href="{% url 'signup' %}">Create a free account</a>
+      <a class="btn" href="{% url 'login' %}">I already have an account</a>
+    </div>
+  </div>
+  <div class="panel hero-art" aria-hidden="true">
+    <div class="mini-board">
+      <div class="mini-col"><b>To do</b>
+        <div class="mini-card" style="--card-color:#257de0">Final report</div>
+        <div class="mini-card" style="--card-color:#f47230">SQL joins sheet</div>
+        <div class="mini-card" style="--card-color:#f2a600">Problem set 7</div>
+      </div>
+      <div class="mini-col"><b>In progress · 2/3</b>
+        <div class="mini-card" style="--card-color:#00b894">VLAN lab</div>
+        <div class="mini-card" style="--card-color:#257de0">Sprint demo</div>
+      </div>
+      <div class="mini-col"><b>Done</b>
+        <div class="mini-card" style="--card-color:#f47230">ERD diagram</div>
+        <div class="mini-card" style="--card-color:#ee7fac">Fetch API lab</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="features">
+  <div class="panel feature"><svg class="icon"><use href="#i-dashboard"/></svg><h3>Deadline dashboard</h3><p>Overdue work, what is due this week and your progress per subject — at a glance.</p></div>
+  <div class="panel feature"><svg class="icon"><use href="#i-board"/></svg><h3>Kanban with WIP limit</h3><p>Drag tasks from To do to Done. A personal WIP limit keeps you focused.</p></div>
+  <div class="panel feature"><svg class="icon"><use href="#i-calendar"/></svg><h3>Calendar &amp; export</h3><p>See deadlines by month and add them to Google, Outlook or Apple Calendar.</p></div>
+  <div class="panel feature"><svg class="icon"><use href="#i-book"/></svg><h3>Private by design</h3><p>Your tasks are visible only to you. Passwords are hashed, every form is CSRF-protected.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,7 @@
+flowchart LR
+  P["1. Propose<br/>CP-xxx in changes/"] --> D["2. Spec delta<br/>against specs/"]
+  D --> T["3. Tasks<br/>issues on the board"]
+  T --> I["4. Implement<br/>feature branch + PR"]
+  I --> V["5. Verify<br/>tests + acceptance criteria"]
+  V --> A["6. Archive<br/>after client acceptance"]
+  A -. "living specification updated" .-> P

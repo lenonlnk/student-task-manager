@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% load task_extras %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Hello, {{ user.username }}</h1>
+    <p>{{ today|date:"l, j F Y" }} · here is where your semester stands.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn" href="{% url 'export_ics' %}"><svg class="icon"><use href="#i-download"/></svg>Export deadlines (.ics)</a>
+    <a class="btn btn-primary" href="{% url 'task_create' %}"><svg class="icon"><use href="#i-plus"/></svg>New task</a>
+  </div>
+</div>
+
+{% if summary.total == 0 %}
+<div class="panel empty-state">
+  <h2>Let’s set up your semester</h2>
+  <p class="muted">Three steps and your dashboard comes to life.</p>
+  <ol style="text-align:left;display:inline-block;margin:6px 0 18px">
+    <li>{% if has_subjects %}<s>Add the subjects you attend</s> ✓{% else %}<a href="{% url 'subject_list' %}">Add the subjects you attend</a>{% endif %}</li>
+    <li><a href="{% url 'task_create' %}">Add your first task with a deadline</a></li>
+    <li>Plan your week on the <a href="{% url 'board' %}">board</a></li>
+  </ol>
+  <div><a class="btn btn-primary" href="{% if has_subjects %}{% url 'task_create' %}{% else %}{% url 'subject_list' %}{% endif %}">Start</a></div>
+</div>
+{% else %}
+
+<section class="tiles" aria-label="Summary">
+  <div class="panel tile">
+    <div class="tile-label">Open tasks</div>
+    <div class="tile-value">{{ summary.open }}</div>
+    <div class="tile-note">{{ summary.done }} of {{ summary.total }} done · {{ summary.completion_pct }}%</div>
+    <div class="meter good" style="margin-top:8px" role="img" aria-label="{{ summary.completion_pct }} percent of all tasks done"><span style="width: {{ summary.completion_pct }}%"></span></div>
+  </div>
+  <a class="panel tile{% if summary.overdue %} tile-critical{% endif %}" href="{% url 'task_list' %}?due=overdue" style="color:inherit;text-decoration:none">
+    <div class="tile-label">{% if summary.overdue %}<span class="status-dot critical" aria-hidden="true"></span>{% endif %}Overdue</div>
+    <div class="tile-value">{{ summary.overdue }}</div>
+    <div class="tile-note">{% if summary.overdue %}Deadline passed — act now{% else %}Nothing overdue. Great!{% endif %}</div>
+  </a>
+  <a class="panel tile" href="{% url 'task_list' %}?due=week" style="color:inherit;text-decoration:none">
+    <div class="tile-label">{% if summary.due_week %}<span class="status-dot warning" aria-hidden="true"></span>{% endif %}Due in next 7 days</div>
+    <div class="tile-value">{{ summary.due_week }}</div>
+    <div class="tile-note">Open tasks with a deadline this week</div>
+  </a>
+  <div class="panel tile">
+    <div class="tile-label"><span class="status-dot good" aria-hidden="true"></span>Finished in last 7 days</div>
+    <div class="tile-value">{{ flow.throughput_7d }}</div>
+    <div class="tile-note">Weekly throughput</div>
+  </div>
+</section>
+
+<div class="dash-grid">
+  <div class="stack">
+    {% if overdue_tasks %}
+    <section class="panel">
+      <div class="panel-head"><h2>Overdue</h2><a class="small" href="{% url 'task_list' %}?due=overdue">See all</a></div>
+      <ul class="task-rows" style="margin-top:8px">
+        {% for task in overdue_tasks %}{% include "partials/task_row.html" %}{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="panel">
+      <div class="panel-head"><h2>Upcoming deadlines</h2><a class="small" href="{% url 'calendar' %}">Calendar</a></div>
+      {% if upcoming %}
+      <ul class="task-rows" style="margin-top:8px">
+        {% for task in upcoming %}{% include "partials/task_row.html" %}{% endfor %}
+      </ul>
+      {% else %}<p class="empty">No upcoming deadlines.</p>{% endif %}
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>In progress</h2><span class="wip{% if flow.wip >= flow.wip_limit %} at-limit{% endif %}">WIP {{ flow.wip }} / {{ flow.wip_limit }}</span></div>
+      {% if in_progress %}
+      <ul class="task-rows" style="margin-top:8px">
+        {% for task in in_progress %}{% include "partials/task_row.html" %}{% endfor %}
+      </ul>
+      {% else %}<p class="empty">Nothing in progress. Pick a task on the <a href="{% url 'board' %}">board</a>.</p>{% endif %}
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-head"><h2>Workload, next 7 days</h2><a class="small" href="{% url 'settings' %}">Capacity</a></div>
+      <div class="panel-body">
+        <div class="meter-row">
+          <span><strong>{{ workload.planned_hours }} h</strong> <span class="muted">of {{ workload.capacity_hours }} h capacity</span></span>
+          <span class="badge {% if workload.level == 'critical' %}badge-critical{% elif workload.level == 'warning' %}badge-warning{% else %}badge-good{% endif %}">
+            {% if workload.level == 'critical' %}Over capacity{% elif workload.level == 'warning' %}Near capacity{% else %}On track{% endif %} · {{ workload.pct }}%
+          </span>
+        </div>
+        <div class="meter {% if workload.level == 'critical' %}critical{% elif workload.level == 'warning' %}warning{% endif %}" role="img" aria-label="{{ workload.pct }} percent of weekly capacity planned"><span style="width: {{ workload.bar_pct }}%"></span></div>
+        <p class="small muted" style="margin:10px 0 0">Sum of estimated hours of open tasks due in the next 7 days.{% if workload.unestimated %} {{ workload.unestimated }} task{{ workload.unestimated|pluralize }} without an estimate.{% endif %}</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Flow metrics</h2><span class="muted">Kanban · last 30 days</span></div>
+      <div class="panel-body">
+        <dl class="flow">
+          <div><dt>Work in progress</dt><dd>{{ flow.wip }} / {{ flow.wip_limit }}</dd></div>
+          <div><dt>Throughput (7 days)</dt><dd>{{ flow.throughput_7d }}</dd></div>
+          <div><dt>Avg lead time</dt><dd>{{ flow.avg_lead_time_days|days_label }}</dd></div>
+          <div><dt>Avg cycle time</dt><dd>{{ flow.avg_cycle_time_days|days_label }}</dd></div>
+        </dl>
+        <p class="small muted" style="margin:10px 0 0">Lead time = created → done. Cycle time = started → done. Based on {{ flow.sample_size }} finished task{{ flow.sample_size|pluralize }}.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Progress by subject</h2><a class="small" href="{% url 'subject_list' %}">Subjects</a></div>
+      <div class="panel-body">
+        {% if subjects %}
+        <div class="subject-rows">
+          {% for row in subjects %}
+          <div class="subject-row">
+            <div class="meter-row">{% include "partials/subject_chip.html" with subject=row.subject %}<span>{{ row.done }}/{{ row.total }} · {{ row.pct }}%</span></div>
+            <div class="meter" role="img" aria-label="{{ row.subject.name }}: {{ row.pct }} percent done"><span style="width: {{ row.pct }}%"></span></div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}<p class="empty">Add subjects to see progress per course.</p>{% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

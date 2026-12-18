@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static task_extras %}
+{% block title %}Board{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Board</h1>
+    <p>Drag cards between columns, or use the buttons on each card.</p>
+  </div>
+  <form class="board-toolbar" method="get" aria-label="Filter board by subject">
+    <label class="sr-only" for="subject-filter">Subject</label>
+    <select id="subject-filter" name="subject" onchange="this.form.submit()">
+      <option value="">All subjects</option>
+      {% for s in subjects %}<option value="{{ s.pk }}"{% if selected_subject and selected_subject.pk == s.pk %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn" type="submit">Filter</button></noscript>
+    <a class="btn btn-primary" href="{% url 'task_create' %}"><svg class="icon"><use href="#i-plus"/></svg>New task</a>
+  </form>
+</div>
+<p class="board-hint">Your WIP limit is <strong>{{ wip.limit }}</strong>: the board will not let you start a new task while {{ wip.limit }} are in progress. Change it in <a href="{% url 'settings' %}">Settings</a>.</p>
+
+<div class="board">
+  {% for column in columns %}
+  <section class="column{% if column.status == 'in_progress' and wip.at_limit %} at-limit{% endif %}" data-status="{{ column.status }}" aria-labelledby="col-{{ column.status }}">
+    <div class="column-head">
+      <h2 id="col-{{ column.status }}">{{ column.label }} <span class="count">{{ column.tasks|length }}</span></h2>
+      {% if column.status == 'in_progress' %}<span class="wip{% if wip.at_limit %} at-limit{% endif %}" title="Work-in-progress limit">WIP {{ wip.count }} / {{ wip.limit }}</span>{% endif %}
+    </div>
+    <div class="cards">
+      {% for task in column.tasks %}
+      <article class="card" id="task-{{ task.pk }}" draggable="true" data-url="{% url 'api_task_status' task.pk %}" style="--card-color: {% if task.subject %}{{ task.subject.color }}{% else %}#cfd5e1{% endif %}">
+        <a class="card-title" href="{{ task.get_absolute_url }}">{{ task.title }}</a>
+        <div class="card-meta">
+          {% include "partials/subject_chip.html" with subject=task.subject %}
+          <span class="prio prio-{{ task.priority }}" title="{{ task.get_priority_display }} priority">{% priority_icon task.priority %}<span class="sr-only">{{ task.get_priority_display }} priority</span></span>
+          <span class="due">{% due_badge task %}</span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-ghost btn-sm move-todo" data-move="todo" aria-label="Move “{{ task.title }}” to To do"><svg class="icon"><use href="#i-left"/></svg>To do</button>
+          <button type="button" class="btn btn-ghost btn-sm move-in_progress" data-move="in_progress" aria-label="Move “{{ task.title }}” to In progress">Start<svg class="icon"><use href="#i-right"/></svg></button>
+          <button type="button" class="btn btn-ghost btn-sm move-done" data-move="done" aria-label="Move “{{ task.title }}” to Done"><svg class="icon"><use href="#i-check"/></svg>Done</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="empty column-empty small" {% if column.tasks %}hidden{% endif %}>Drop a task here</p>
+    {% if column.hidden %}<p class="column-more"><a href="{% url 'task_list' %}?status=done">+ {{ column.hidden }} older finished task{{ column.hidden|pluralize }}</a></p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/board.js' %}" defer></script>{% endblock %}

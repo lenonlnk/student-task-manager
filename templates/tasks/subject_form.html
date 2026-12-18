@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Edit subject{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="small"><a href="{% url 'subject_list' %}">← Subjects</a></p><h1>Edit subject</h1></div></div>
+<div class="panel form-card" style="max-width:560px">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div style="display:grid;gap:14px">
+      {% include "partials/form_field.html" with field=form.name %}
+      {% include "partials/form_field.html" with field=form.color %}
+    </div>
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% url 'subject_list' %}">Cancel</a>
+      <button class="btn btn-primary" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

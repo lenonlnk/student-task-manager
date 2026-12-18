@@ -1,0 +1,3 @@
+# Runtime dependencies (production). Django 5.2 is an LTS release: security fixes until April 2028 (ADR-0001).
+# On Windows pip also installs "tzdata" automatically (needed for time zones).
+Django~=5.2.20

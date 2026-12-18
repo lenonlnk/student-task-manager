@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Subjects</h1>
+    <p>The courses you attend this semester. Each subject has a colour used on the board and in the calendar.</p>
+  </div>
+</div>
+
+<section class="panel" style="margin-bottom:18px">
+  <div class="panel-head"><h2>Add a subject</h2></div>
+  <div class="panel-body">
+    <form method="post" class="inline-form" novalidate>
+      {% csrf_token %}
+      {% include "partials/form_field.html" with field=form.name %}
+      <div class="field color">{% include "partials/form_field.html" with field=form.color %}</div>
+      <button class="btn btn-primary" type="submit" style="margin-bottom:1px">Add subject</button>
+    </form>
+  </div>
+</section>
+
+<section class="panel">
+  {% if subjects %}
+  <ul class="subject-list">
+    {% for subject in subjects %}
+    <li>
+      <div>
+        <span class="swatch" style="background: {{ subject.color }}" aria-hidden="true"></span>
+        <strong>{{ subject.name }}</strong>
+        <span class="muted small"> · {{ subject.open_count }} open, {{ subject.task_count }} total</span>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-sm" href="{% url 'task_list' %}?subject={{ subject.pk }}">Tasks</a>
+        <a class="btn btn-sm" href="{% url 'board' %}?subject={{ subject.pk }}">Board</a>
+        <a class="btn btn-sm btn-ghost" href="{% url 'subject_update' subject.pk %}" aria-label="Edit {{ subject.name }}"><svg class="icon"><use href="#i-edit"/></svg></a>
+        <a class="btn btn-sm btn-ghost" href="{% url 'subject_delete' subject.pk %}" aria-label="Delete {{ subject.name }}"><svg class="icon"><use href="#i-trash"/></svg></a>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No subjects yet. Add the courses you attend, e.g. “Databases”.</p>
+  {% endif %}
+</section>
+{% endblock %}

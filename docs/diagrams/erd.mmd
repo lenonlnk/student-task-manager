@@ -1,0 +1,40 @@
+erDiagram
+  USER ||--|| PROFILE : "has"
+  USER ||--o{ SUBJECT : "owns"
+  USER ||--o{ TASK : "owns"
+  SUBJECT |o--o{ TASK : "groups"
+  USER {
+    bigint id PK
+    varchar username UK
+    varchar email
+    varchar password "PBKDF2-SHA256 hash"
+  }
+  PROFILE {
+    bigint id PK
+    bigint user_id FK
+    smallint wip_limit "1-10, default 3"
+    smallint weekly_capacity_hours "1-80, default 20"
+  }
+  SUBJECT {
+    bigint id PK
+    bigint owner_id FK
+    varchar name "unique per owner"
+    char color "hex colour"
+    datetime created_at
+  }
+  TASK {
+    bigint id PK
+    bigint owner_id FK
+    bigint subject_id FK "nullable, SET NULL"
+    varchar title
+    text description
+    varchar kind "assignment, exam, ..."
+    smallint priority "1 low, 2 medium, 3 high"
+    varchar status "todo, in_progress, done"
+    date due_date
+    smallint estimated_hours "1-100"
+    datetime started_at "set on first start"
+    datetime completed_at "set when done"
+    datetime created_at
+    datetime updated_at
+  }

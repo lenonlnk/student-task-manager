@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Delete subject{% endblock %}
+{% block content %}
+<div class="panel form-card" style="max-width:560px">
+  <h1 style="font-size:1.3rem">Delete “{{ subject.name }}”?</h1>
+  <p style="margin-top:10px">{% if task_count %}Its {{ task_count }} task{{ task_count|pluralize }} will be <strong>kept</strong> without a subject.{% else %}This subject has no tasks.{% endif %}</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% url 'subject_list' %}">Cancel</a>
+      <button class="btn btn-danger" type="submit">Delete subject</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

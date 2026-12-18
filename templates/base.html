@@ -1,0 +1,68 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{% block title %}Student Task Manager{% endblock %} · Student Task Manager</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="{% if user.is_authenticated %}layout-app{% else %}layout-public{% endif %}">
+{% include "partials/icons.html" %}
+<a class="skip-link" href="#content">Skip to content</a>
+{% if user.is_authenticated %}
+  {% with current=request.resolver_match.url_name %}
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="{% url 'dashboard' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+      <span>Student<br><strong>Task Manager</strong></span>
+    </a>
+    <a class="btn btn-primary btn-block new-task" href="{% url 'task_create' %}">
+      <svg class="icon"><use href="#i-plus"/></svg> New task
+    </a>
+    <nav class="nav">
+      <a href="{% url 'dashboard' %}" {% if current == 'dashboard' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-dashboard"/></svg>Dashboard</a>
+      <a href="{% url 'task_list' %}" {% if current == 'task_list' or current == 'task_detail' or current == 'task_update' or current == 'task_create' %}aria-current="page"{% endif %}>
+        <svg class="icon"><use href="#i-list"/></svg>Tasks
+        {% if nav_overdue_count %}<span class="nav-badge" title="Overdue tasks">{{ nav_overdue_count }}<span class="sr-only"> overdue</span></span>{% endif %}
+      </a>
+      <a href="{% url 'board' %}" {% if current == 'board' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-board"/></svg>Board</a>
+      <a href="{% url 'calendar' %}" {% if current == 'calendar' or current == 'calendar_month' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-calendar"/></svg>Calendar</a>
+      <a href="{% url 'subject_list' %}" {% if current == 'subject_list' or current == 'subject_update' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-book"/></svg>Subjects</a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="{% url 'settings' %}" {% if current == 'settings' %}aria-current="page"{% endif %}><svg class="icon"><use href="#i-sliders"/></svg>Settings</a>
+      {% if user.is_staff %}<a href="{% url 'admin:index' %}"><svg class="icon"><use href="#i-sliders"/></svg>Admin panel</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="nav-button"><svg class="icon"><use href="#i-logout"/></svg>Log out <span class="muted">({{ user.username }})</span></button>
+      </form>
+    </div>
+  </aside>
+  {% endwith %}
+  <main class="main" id="content">
+    {% include "partials/messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+{% else %}
+  <header class="public-header">
+    <a class="brand" href="{% url 'home' %}">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="32" height="32">
+      <span>Student <strong>Task Manager</strong></span>
+    </a>
+    <nav class="public-nav">
+      <a href="{% url 'login' %}">Log in</a>
+      <a class="btn btn-primary" href="{% url 'signup' %}">Create account</a>
+    </nav>
+  </header>
+  <main class="public-main" id="content">
+    {% include "partials/messages.html" %}
+    {% block public_content %}{% endblock %}
+  </main>
+{% endif %}
+<div class="toast-region" aria-live="polite" aria-atomic="true"></div>
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

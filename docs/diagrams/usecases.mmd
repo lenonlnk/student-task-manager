@@ -1,0 +1,24 @@
+flowchart LR
+  student(("Student"))
+  admin(("Administrator"))
+  subgraph STM["Student Task Manager"]
+    uc1(["Register, log in, log out"])
+    uc2(["Manage subjects"])
+    uc3(["Create, edit, delete tasks"])
+    uc4(["Plan on the Kanban board"])
+    uc5(["View dashboard and flow metrics"])
+    uc6(["View deadline calendar"])
+    uc7(["Export deadlines .ics / CSV"])
+    uc8(["Set WIP limit and capacity"])
+    uc9(["Manage users and data<br/>(admin panel)"])
+  end
+  student --- uc1
+  student --- uc2
+  student --- uc3
+  student --- uc4
+  student --- uc5
+  student --- uc6
+  student --- uc7
+  student --- uc8
+  admin --- uc1
+  admin --- uc9

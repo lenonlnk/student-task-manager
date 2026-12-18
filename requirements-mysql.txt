@@ -1,0 +1,2 @@
+# Optional: MySQL / MariaDB driver (set DB_ENGINE=mysql in .env, see ADR-0002).
+mysqlclient==2.3.2

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{% if is_new %}New task{% else %}Edit task{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="small">{% if is_new %}<a href="{% url 'task_list' %}">← All tasks</a>{% else %}<a href="{{ task.get_absolute_url }}">← Back to task</a>{% endif %}</p>
+    <h1>{% if is_new %}New task{% else %}Edit task{% endif %}</h1>
+  </div>
+</div>
+<div class="panel form-card">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+    <div class="form-grid">
+      <div class="span-2">{% include "partials/form_field.html" with field=form.title %}</div>
+      {% include "partials/form_field.html" with field=form.subject %}
+      {% include "partials/form_field.html" with field=form.kind %}
+      {% include "partials/form_field.html" with field=form.due_date %}
+      {% include "partials/form_field.html" with field=form.estimated_hours %}
+      {% include "partials/form_field.html" with field=form.priority %}
+      {% include "partials/form_field.html" with field=form.status %}
+      <div class="span-2">{% include "partials/form_field.html" with field=form.description %}</div>
+    </div>
+    {% if not form.subject.field.queryset.exists %}
+      <p class="small muted" style="margin-top:12px">Tip: <a href="{% url 'subject_list' %}">add your subjects</a> to group tasks by course.</p>
+    {% endif %}
+    <div class="form-actions">
+      <a class="btn btn-ghost" href="{% if is_new %}{% url 'task_list' %}{% else %}{{ task.get_absolute_url }}{% endif %}">Cancel</a>
+      <button class="btn btn-primary" type="submit">{% if is_new %}Create task{% else %}Save changes{% endif %}</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

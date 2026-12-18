@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block public_content %}
+<div class="panel auth-card">
+  <h1>Welcome back</h1>
+  <p class="muted">Log in to see your tasks and deadlines.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+    {% include "partials/form_field.html" with field=form.username %}
+    {% include "partials/form_field.html" with field=form.password %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+  </form>
+  <p class="small muted" style="margin-top:14px">No account yet? <a href="{% url 'signup' %}">Create one</a>.</p>
+  {% if demo_mode %}
+  <div class="demo-hint">Development mode — demo account after <code>python manage.py seed_demo</code>: <strong>demo</strong> / <strong>demo12345</strong></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+flowchart TB
+  subgraph P["Presentation layer: web browser"]
+    UI["HTML5 templates + CSS3<br/>server-rendered pages"]
+    JS["board.js<br/>drag and drop + fetch()"]
+  end
+  subgraph A["Application layer: Python 3 / Django 5.2 LTS"]
+    URL["urls.py<br/>routing"]
+    V["views.py, api.py<br/>login required, owner-scoped queries"]
+    F["forms.py<br/>validation: deadline, WIP limit"]
+    S["services.py<br/>business rules: move task, WIP"]
+    M["metrics.py, ical.py<br/>flow metrics, .ics export"]
+    MD["models.py (ORM)<br/>Subject, Task, Profile"]
+  end
+  subgraph D["Data layer"]
+    DB[("SQLite (default)<br/>or MySQL 8 / MariaDB")]
+  end
+  UI -- "HTTP GET/POST + CSRF token" --> URL
+  JS -- "POST /api/tasks/id/status/ (JSON)" --> URL
+  URL --> V
+  V --> F
+  F --> S
+  V --> S
+  V --> M
+  S --> MD
+  M --> MD
+  MD -- "SQL through the Django ORM" --> DB

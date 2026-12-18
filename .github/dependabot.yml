@@ -1,0 +1,13 @@
+# Weekly pull requests for security and version updates of dependencies.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    target-branch: develop   # updates go through develop like every other change
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: develop
+    schedule:
+      interval: weekly

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load task_extras %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <p class="small"><a href="{% url 'task_list' %}">← All tasks</a></p>
+    <h1>{{ task.title }}</h1>
+    <div class="task-meta" style="margin-top:8px;font-size:.88rem">
+      {% include "partials/subject_chip.html" with subject=task.subject %}
+      {% if not task.is_done %}<span class="badge badge-status">{{ task.get_status_display }}</span>{% endif %}
+      {% due_badge task %}
+    </div>
+  </div>
+  <div class="page-actions">
+    <form method="post" action="{% url 'task_toggle_done' task.pk %}">
+      {% csrf_token %}
+      {% if task.is_done %}
+        <button class="btn" type="submit"><svg class="icon"><use href="#i-undo"/></svg>Re-open</button>
+      {% else %}
+        <button class="btn" type="submit"><svg class="icon"><use href="#i-check"/></svg>Mark as done</button>
+      {% endif %}
+    </form>
+    <a class="btn" href="{% url 'task_update' task.pk %}"><svg class="icon"><use href="#i-edit"/></svg>Edit</a>
+    <a class="btn btn-ghost" href="{% url 'task_delete' task.pk %}"><svg class="icon"><use href="#i-trash"/></svg>Delete</a>
+  </div>
+</div>
+
+<div class="detail-grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Description</h2></div>
+    <div class="panel-body">
+      {% if task.description %}<p class="description">{{ task.description }}</p>{% else %}<p class="muted">No description.</p>{% endif %}
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Details</h2></div>
+    <div class="panel-body">
+      <dl class="facts">
+        <dt>Type</dt><dd>{{ task.get_kind_display }}</dd>
+        <dt>Priority</dt><dd><span class="prio prio-{{ task.priority }}" aria-hidden="true">{% priority_icon task.priority %}</span> {{ task.get_priority_display }}</dd>
+        <dt>Due date</dt><dd>{{ task.due_date|date:"l, j F Y"|default:"—" }}</dd>
+        <dt>Estimate</dt><dd>{% if task.estimated_hours %}{{ task.estimated_hours }} h{% else %}—{% endif %}</dd>
+        <dt>Created</dt><dd>{{ task.created_at|date:"j M Y, H:i" }}</dd>
+        <dt>Started</dt><dd>{{ task.started_at|date:"j M Y, H:i"|default:"—" }}</dd>
+        <dt>Completed</dt><dd>{{ task.completed_at|date:"j M Y, H:i"|default:"—" }}</dd>
+        {% if task.lead_time %}<dt>Lead time</dt><dd>{{ task.lead_time|timesince_delta }}</dd>{% endif %}
+        {% if task.cycle_time %}<dt>Cycle time</dt><dd>{{ task.cycle_time|timesince_delta }}</dd>{% endif %}
+      </dl>
+    </div>
+  </section>
+</div>
+{% endblock %}
