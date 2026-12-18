@@ -5,7 +5,7 @@
 | **Status** | ✅ Verified — waiting for client acceptance; archive after the Sprint Review |
 | **Loop stage** | propose ✓ → spec delta ✓ → tasks ✓ → implement ✓ → verify ✓ → archive ☐ |
 | **Stories** | US-03 Create · US-04 Edit/delete · US-05 Done/re-open · US-06 Search, filter, sort |
-| **Release** | v1.0.0 (2026-12-17) |
+| **Release** | v1.0.0 (2026-12-18) |
 
 ## Why
 Capturing and finding tasks is the core of the product; without it no hypothesis can be tested.

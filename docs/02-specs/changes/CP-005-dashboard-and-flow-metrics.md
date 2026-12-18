@@ -5,7 +5,7 @@
 | **Status** | ✅ Verified — waiting for client acceptance; archive after the Sprint Review |
 | **Loop stage** | propose ✓ → spec delta ✓ → tasks ✓ → implement ✓ → verify ✓ → archive ☐ |
 | **Stories** | US-07 Dashboard · US-12 Flow metrics |
-| **Release** | v1.0.0 (2026-12-17) |
+| **Release** | v1.0.0 (2026-12-18) |
 
 ## Why
 Moment of truth 1 in the journey map: *"what is burning?"* must be answered in one look (hypothesis H1). The flow metrics (H2) let the student, and the product team, measure whether the WIP limit actually shortens cycle time.

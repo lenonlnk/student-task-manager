@@ -17,6 +17,8 @@ Runs on every push to `main`, `develop`, `feature/**`, `fix/**` and on every pul
 
 **Branch protection** on `main` and `develop` requires all four jobs to be green before a pull request can be merged. A failing pipeline therefore blocks the change instead of just reporting it ([git-workflow.md](git-workflow.md)).
 
+**First runs on GitHub (2026-12-18).** Runs #1–#2 failed in the *Tests (Python 3.10)* job: `coverage==7.18.0` needs Python 3.11. The fix (`coverage[toml]==7.16.2` on Python 3.10, commit `2b2cfc3`) was first reproduced and verified on Python 3.10 locally; runs #3–#4 were green ([AI log row 20](../07-ai/ai-usage-log.md)).
+
 ## Continuous Delivery — `.github/workflows/release.yml`
 
 Pushing a version tag (`git tag v1.0.0 && git push --tags`):

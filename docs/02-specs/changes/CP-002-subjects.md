@@ -5,7 +5,7 @@
 | **Status** | ✅ Verified — waiting for client acceptance; archive after the Sprint Review |
 | **Loop stage** | propose ✓ → spec delta ✓ → tasks ✓ → implement ✓ → verify ✓ → archive ☐ |
 | **Stories** | US-02 Manage subjects |
-| **Release** | v1.0.0 (2026-12-17) |
+| **Release** | v1.0.0 (2026-12-18) |
 
 ## Why
 Students think in courses. The customer journey map showed that a flat list does not match how Ola plans; persona hypothesis H4 ([mvp.md](../../01-discovery/mvp.md)) tests this.
