@@ -21,7 +21,7 @@
 | NFR-02 Performance | p95 < 500 ms with 500 tasks; constant SQL queries | Benchmark, 25 requests per page, 500 tasks, SQLite, test client (server time):<br>task list **8.8 ms median / 13.3 ms p95** · board (333 cards) **52.6 / 60.8 ms** · dashboard **11.9 / 13.1 ms** · calendar **4.0 / 4.5 ms**<br>Query count asserted with 500 tasks: list 7, board 10 (no per-task queries) | ✅ |
 | NFR-03 Usability / accessibility | Labels, no colour-only meaning, keyboard path, ≥ 390 px, AA contrast | All fields labelled; badges carry text and icons; E2E test exercises both drag and drop and the keyboard-accessible move buttons; mobile screenshots at 390 px; contrast measured with the WCAG formula: accent `#1b64be` on white 5.8:1, muted text `#697084` 4.9:1, badge texts 5.0–5.7:1, white on the overdue badge 6.5:1 | ✅ (formal audit planned in Sprint 3) |
 | NFR-04 Maintainability | Lint clean, coverage ≥ 90 % in CI | 98 %, clean | ✅ |
-| NFR-05 Portability | Python 3.10–3.13; offline; SQLite + MySQL | CI matrix configured for 3.10/3.12/3.13 and MySQL 8.4; locally verified on 3.13 + SQLite and 3.13 + MariaDB 10.11; `test_portability` finds no external resources | ✅ (CI matrix runs once the repository is on GitHub) |
+| NFR-05 Portability | Python 3.10–3.13; offline; SQLite + MySQL | CI on GitHub green on 3.10/3.12/3.13 and MySQL 8.4 since 2026-12-18 (runs #3–#4); locally verified on 3.13 + SQLite and 3.13 + MariaDB 10.11; `test_portability` finds no external resources | ✅ (CI matrix runs once the repository is on GitHub) |
 | NFR-06 Integrity | Constraints; migrations checked | `IntegrityError` test passes; `makemigrations --check` clean | ✅ |
 
 ## Coverage by module

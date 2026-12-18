@@ -5,7 +5,7 @@
 | **Status** | ✅ Verified — waiting for client acceptance; archive after the Sprint Review |
 | **Loop stage** | propose ✓ → spec delta ✓ → tasks ✓ → implement ✓ → verify ✓ → archive ☐ |
 | **Stories** | US-01 Register and log in · US-13 Administration panel |
-| **Release** | v1.0.0 (2026-12-17) |
+| **Release** | v1.0.0 (2026-12-18) |
 | **Decisions** | [ADR-0001](../decisions/ADR-0001-django-lts-server-rendered.md) |
 
 ## Why

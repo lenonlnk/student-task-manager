@@ -5,7 +5,7 @@
 | **Status** | ✅ Verified — waiting for client acceptance; archive after the Sprint Review |
 | **Loop stage** | propose ✓ → spec delta ✓ → tasks ✓ → implement ✓ → verify ✓ → archive ☐ |
 | **Stories** | US-09 Calendar · US-10 Export deadlines |
-| **Release** | v1.0.0 (2026-12-17) |
+| **Release** | v1.0.0 (2026-12-18) |
 | **Decisions** | [ADR-0004](../decisions/ADR-0004-calendar-export-instead-of-notifications.md) |
 
 ## Why

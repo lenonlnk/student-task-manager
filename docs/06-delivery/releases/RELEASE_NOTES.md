@@ -1,6 +1,6 @@
 # Student Task Manager v1.0.0 — MVP
 
-**Release date:** 2026-12-17 · **Status:** verified (136 tests, 98 % coverage), pending client acceptance
+**Release date:** 2026-12-18 · **Status:** verified (136 tests, 98 % coverage), pending client acceptance
 
 ## What's new
 - Accounts: register, log in/out, change password; private data per student; admin panel for staff

@@ -6,7 +6,7 @@ Concepts: **Product Backlog** and its commitment, the **Product Goal**; **orderi
 
 The Product Owner orders the backlog by **value to the Product Goal, risk reduction and dependencies**, not only by MoSCoW. The board (GitHub Projects) mirrors this list. `python scripts/create_github_issues.py` creates the issues from it.
 
-## Delivered — release v1.0.0 (2026-12-17)
+## Delivered — release v1.0.0 (2026-12-18)
 
 | Order | ID | Item | SP | MoSCoW | Why at this position | Change proposal | Status |
 |---|---|---|---|---|---|---|---|

@@ -5,7 +5,7 @@
 | **Status** | ✅ Verified — waiting for client acceptance; archive after the Sprint Review |
 | **Loop stage** | propose ✓ → spec delta ✓ → tasks ✓ → implement ✓ → verify ✓ → archive ☐ |
 | **Stories** | US-08 Board with WIP limit · US-11 Personal settings |
-| **Release** | v1.0.0 (2026-12-17) |
+| **Release** | v1.0.0 (2026-12-18) |
 | **Decisions** | [ADR-0003](../decisions/ADR-0003-wip-limit-enforced-server-side.md) |
 
 ## Why

@@ -56,6 +56,8 @@ git push origin v1.0.0
 * tick **Require a pull request before merging**, and untick *Require approvals* (in a one-person project nobody else can approve);
 * tick **Require status checks to pass before merging** and add the CI checks: *Lint & format*, the three *Tests (Python …)*, *Tests on MySQL 8.4* and *Browser end-to-end test (Chromium)*. A check appears in the list only after it has run once.
 
+**Default branch.** *Settings → General → Default branch*: `develop`, so whoever opens the repository (the lecturer included) sees the latest accepted work; `main` keeps released versions only.
+
 **Board.** Follow [board.md](../03-plan/board.md#setting-it-up-once): `python scripts/create_github_issues.py --create` creates the labels and the backlog issues (delivered v1.0 stories closed, the rest open); the project gets the columns *Backlog, Ready, In progress, Verify / review, Done* with a WIP limit of **2** on *In progress* and on *Verify / review* ([wip-policy.md](../03-plan/wip-policy.md)).
 
 ## Everyday loop (one change proposal)
@@ -68,7 +70,7 @@ python manage.py test && ruff check . && ruff format --check .
 git add .
 git commit -m "feat(tasks): search also matches subject name (CP-007)"
 git push -u origin feature/CP-007-search-subject-name
-gh pr create --base develop --fill      # the PR template opens with the DoD checklist
+gh pr create --base develop --web       # opens the pull request form, with the DoD checklist, in the browser
 ```
 
 Write `Closes #<issue number>` in the PR description. The PR is merged on GitHub when CI is green and the [review checklist](code-review-checklist.md) is complete; merging closes the issue. After the Sprint Review, a PR from `develop` into `main` is merged and tagged (`v1.1.0`); the tag starts the release workflow ([ci-cd.md](ci-cd.md)).
@@ -84,7 +86,7 @@ git switch -c docs/weekly-2026-W52
 git add .
 git commit -m "docs: weekly report 2026-W52"
 git push -u origin docs/weekly-2026-W52
-gh pr create --base develop --fill
+gh pr create --base develop --web
 ```
 
 ## Dependabot
