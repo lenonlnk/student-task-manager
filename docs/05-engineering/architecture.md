@@ -16,7 +16,9 @@ Django calls its pattern **MVT**: the *Model* (data and rules about data), the *
 
 ## 2. Use cases
 
-![Use cases](img/usecases.png)
+![UML use case diagram: the Student and the Administrator with ten use cases inside the system boundary, an «include» to Check the WIP limit, and the calendar app as an external actor](img/usecases.png)
+
+UML notation: actors are stick figures, use cases are ellipses inside the system boundary. *Move a task on the Kanban board* always **«include»s** *Check the WIP limit* (AC-08.3). The calendar app is a secondary actor: it receives the exported `.ics` file. The diagram is drawn by `scripts/make_charts.py`; run it again after changing `USE_CASES`.
 
 ## 3. Data model
 

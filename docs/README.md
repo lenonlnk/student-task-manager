@@ -79,6 +79,7 @@ This index links **every artifact to the concept it documents** (course rule: *t
 | [reviews/](06-delivery/reviews/README.md): Sprint 1 Review agenda and acceptance table | C17, C16 Increment |
 | [releases/RELEASE_NOTES.md](06-delivery/releases/RELEASE_NOTES.md) + [CHANGELOG](../CHANGELOG.md) | C31 Continuous Delivery |
 | [flow-metrics.md](06-delivery/flow-metrics.md): definitions; measured in the product and on the board | C21 Flow metrics |
+| [evidence/](06-delivery/evidence/README.md): screenshots of the board, CI runs, a merged pull request and the release on GitHub | C19–C20 Kanban board and WIP limits, C30 Git and pull requests, C31 CI/CD |
 
 ## 07 — AI
 | Artifact | Concepts |
