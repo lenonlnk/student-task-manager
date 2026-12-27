@@ -122,7 +122,7 @@ Verified by `test_seed.py` (3 tests): creates the accounts, can be repeated, ref
 
 | ID | Story | SP | MoSCoW | Note |
 |---|---|---|---|---|
-| US-14 | Search also matches the subject name | 1 | Should | [CP-007](changes/CP-007-search-by-subject-name.md) — next sprint |
+| US-14 | Search also matches the subject name | 1 | Should | [CP-007](changes/CP-007-search-by-subject-name.md) — implemented in Sprint 2, waiting for acceptance |
 | US-15 | Dark mode | 2 | Could | CSS variables already in place |
 | US-16 | E-mail reminders | 5 | Could | Replaced for now by `.ics` alarms (ADR-0004) |
 | US-17 | Subtasks / checklist in a task | 5 | Could | |

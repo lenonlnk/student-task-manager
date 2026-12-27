@@ -22,5 +22,5 @@
 | 1 | Add the browser E2E test to CI | Developer | Sprint 1 | ✅ done (`e2e` job in `ci.yml`) |
 | 2 | Add automated checks for claims made in the SRS (security headers, offline) | Developer | Sprint 1 | ✅ done (`SecurityHeaderTests`, `test_portability.py`) |
 | 3 | Student reads the whole code base with [architecture.md](../../05-engineering/architecture.md) and explains each module aloud (risk R5) | Student | before the Sprint Review | ☐ open |
-| 4 | Student implements CP-007 personally, through the full loop and a PR | Student | Sprint 2 | ☐ open |
+| 4 | Student implements CP-007 personally, through the full loop and a PR | Student | Sprint 2 | ◐ implemented 2026-12-27; acceptance pending |
 | 5 | Blind re-estimation of all stories (solo Planning Poker) | Student (PO) | Sprint Planning 2 | ☐ open |

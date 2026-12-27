@@ -86,7 +86,8 @@ def task_list(request):
     if form.is_valid():
         data = form.cleaned_data
         if data["q"]:
-            tasks = tasks.filter(Q(title__icontains=data["q"]) | Q(description__icontains=data["q"]))
+            q = data["q"]
+            tasks = tasks.filter(Q(title__icontains=q) | Q(description__icontains=q) | Q(subject__name__icontains=q))
         if data["status"]:
             tasks = tasks.filter(status=data["status"])
         if data["subject"]:
