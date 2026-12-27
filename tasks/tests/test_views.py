@@ -131,6 +131,9 @@ class TaskListTests(LoggedInTestCase):
         self.assertEqual(self.titles("?q=vlan"), ["VLAN lab"])
         self.assertEqual(self.titles("?q=inner"), ["SQL joins"])
 
+    def test_search_matches_subject_name(self):  # AC-06.1
+        self.assertEqual(self.titles("?q=networks"), ["VLAN lab", "Read chapter 5"])
+
     def test_filters(self):  # AC-06.2
         self.assertEqual(self.titles(f"?subject={self.net.pk}"), ["VLAN lab", "Read chapter 5"])
         self.assertEqual(self.titles("?status=done"), ["ERD diagram"])

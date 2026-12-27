@@ -3,8 +3,8 @@
 All notable changes are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
-### Proposed
-- Search also matches the subject name ([CP-007](docs/02-specs/changes/CP-007-search-by-subject-name.md))
+### Added
+- Search also matches the subject name (US-14, [CP-007](docs/02-specs/changes/CP-007-search-by-subject-name.md))
 
 ## [1.0.0] — 2026-12-18
 ### Added

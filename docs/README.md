@@ -31,7 +31,7 @@ This index links **every artifact to the concept it documents** (course rule: *t
 | [specs/srs.md](02-specs/specs/srs.md): **living specification**, FR-01…FR-17, NFR-01…NFR-06 (measurable) | C09 FR, C10 NFR |
 | [user-stories.md](02-specs/user-stories.md): 13 stories, 41 Given/When/Then criteria, INVEST check, future stories | C11 User stories, C12 Acceptance criteria, C22 Story points |
 | [traceability-matrix.md](02-specs/traceability-matrix.md): requirement → story → criterion → **test** → CP (generated) | C09, C12, C32 |
-| [changes/](02-specs/changes/): CP-001…CP-006 (verified) and CP-007 (proposed); [archive/](02-specs/changes/archive/README.md) | C13 |
+| [changes/](02-specs/changes/): CP-001…CP-006 (verified) and CP-007 (implemented, waiting for acceptance); [archive/](02-specs/changes/archive/README.md) | C13 |
 | [decisions/](02-specs/decisions/README.md): ADR-0001…ADR-0007 | C14 ADR |
 
 ## 03 — Plan
