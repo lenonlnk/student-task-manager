@@ -1,3 +1,3 @@
 # Optional: browser end-to-end test (tasks/tests/test_e2e_browser.py).
 # After installing run:  python -m playwright install chromium
-playwright==1.66.0
+playwright==1.66.1
