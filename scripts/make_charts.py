@@ -159,12 +159,90 @@ def heatmap():
     plt.close(fig)
 
 
+USE_CASES = [  # (text, actor) from top to bottom; FR/US numbers are in docs/02-specs
+    ("Register and log in", "student"),
+    ("Manage subjects", "student"),
+    ("Manage tasks", "student"),
+    ("Search and filter tasks", "student"),
+    ("Move a task on the Kanban board", "student"),
+    ("View dashboard and flow metrics", "student"),
+    ("View the deadline calendar", "student"),
+    ("Export deadlines (.ics / CSV)", "student"),
+    ("Change WIP limit and capacity", "student"),
+    ("Administer users and data", "admin"),
+]
+
+
+def stick_figure(ax, x, y, label):
+    """A UML actor: head, body, arms, legs and a label under the feet."""
+    ax.add_patch(plt.Circle((x, y + 0.46), 0.17, fill=False, linewidth=2, color=TEXT))
+    ax.plot([x, x], [y + 0.29, y - 0.15], color=TEXT, linewidth=2)
+    ax.plot([x - 0.32, x + 0.32], [y + 0.12, y + 0.12], color=TEXT, linewidth=2)
+    ax.plot([x, x - 0.26], [y - 0.15, y - 0.58], color=TEXT, linewidth=2)
+    ax.plot([x, x + 0.26], [y - 0.15, y - 0.58], color=TEXT, linewidth=2)
+    ax.text(x, y - 0.72, label, ha="center", va="top", fontsize=15, color=TEXT, linespacing=1.2)
+
+
+def use_cases():
+    """UML use case diagram (Mermaid has no use case notation, so it is drawn here)."""
+    from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
+
+    out = ROOT / "docs" / "05-engineering" / "img" / "usecases.png"
+    fig, ax = plt.subplots(figsize=(12, 7.6), dpi=200)
+    ax.set_xlim(0, 12)
+    ax.set_ylim(-0.4, 7.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.add_patch(Rectangle((2.7, 0.3), 7.3, 6.7, facecolor="#f7f9fc", edgecolor="#9aa3b5", linewidth=1.5))
+    ax.text(2.9, 6.82, "Student Task Manager", ha="left", va="top", fontsize=16, fontweight="bold", color=TEXT)
+    cx, w, h = 4.75, 3.5, 0.5
+    rows = [6.15 - i * 0.6 for i in range(len(USE_CASES))]
+    student, admin = (1.25, 3.55), (1.25, 0.85)
+    for (text, actor), y in zip(USE_CASES, rows, strict=True):
+        ax.add_patch(Ellipse((cx, y), w, h, facecolor="#e6effc", edgecolor="#1b64be", linewidth=1.6, zorder=3))
+        ax.text(cx, y, text, ha="center", va="center", fontsize=12.5, color=TEXT, zorder=4)
+        sx, sy = (student[0] + 0.36, student[1] + 0.12) if actor == "student" else (admin[0] + 0.36, admin[1] + 0.12)
+        ax.plot([sx, cx - w / 2], [sy, y], color="#5b6478", linewidth=1.2, zorder=2)
+    move_y = rows[4]
+    ax.add_patch(Ellipse((8.55, move_y), 2.45, h, facecolor="#e6effc", edgecolor="#1b64be", linewidth=1.6, zorder=3))
+    ax.text(8.55, move_y, "Check the WIP limit", ha="center", va="center", fontsize=12.5, color=TEXT, zorder=4)
+    ax.add_patch(
+        FancyArrowPatch(
+            (cx + w / 2, move_y),
+            (8.55 - 2.45 / 2, move_y),
+            arrowstyle="->",
+            mutation_scale=16,
+            linestyle=(0, (5, 4)),
+            color="#5b6478",
+            linewidth=1.3,
+        )
+    )
+    ax.text(
+        (cx + w / 2 + 8.55 - 2.45 / 2) / 2,
+        move_y + 0.16,
+        "«include»",
+        ha="center",
+        va="bottom",
+        fontsize=11.5,
+        color="#5b6478",
+    )
+    export_y = rows[7]
+    ax.plot([cx + w / 2, 10.62], [export_y, export_y + 0.12], color="#5b6478", linewidth=1.2, zorder=2)
+    stick_figure(ax, *student, "Student")
+    stick_figure(ax, *admin, "Administrator")
+    stick_figure(ax, 10.98, export_y, "Calendar app\n(Google, Outlook,\nApple)")
+    plt.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    fig.savefig(out)
+    plt.close(fig)
+
+
 def main():
     setup_fonts()
     OUT.mkdir(parents=True, exist_ok=True)
     gantt(load_cpm())
     heatmap()
-    print(f"Charts written to {OUT.relative_to(ROOT)}")
+    use_cases()
+    print(f"Charts written to {OUT.relative_to(ROOT)} and docs/05-engineering/img/usecases.png")
 
 
 if __name__ == "__main__":

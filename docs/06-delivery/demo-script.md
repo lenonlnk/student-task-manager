@@ -17,12 +17,12 @@ Concept: **Sprint Review / final demo**. Rehearse at least twice on the presenta
 | 0:40 | **Dashboard** | Overdue tile (2), due in 7 days, workload 15 h of 20 h capacity, flow metrics, progress per subject. "This answers *what is burning?* in one look, hypothesis H1." | MVP, personas, CJM |
 | 1:40 | **Board** | Drag *Problem set 7* to *In progress* → WIP 3/3. Then press *Start* on another card → **refused** with a message. "The WIP limit is enforced on the server, HTTP 409, so it cannot be bypassed." | Kanban, WIP, ADR-0003 |
 | 2:40 | Finish a task → start the other one | "Stop starting, start finishing: a pull system." Point at the *Done* badge. | Flow |
-| 3:10 | **Tasks list** | Search "lab", filter *Overdue*, sort by priority. Open a task: lead and cycle time. | US-06, flow metrics |
+| 3:10 | **Tasks list** | Search "networks": three *Computer Networks* tasks appear, although none has the word in its title; before CP-007 the same search found nothing. "This is the change I made myself, through the whole loop." Then filter *Overdue*, sort by priority, open a task: lead and cycle time. | US-06, US-14 (CP-007), flow metrics |
 | 3:50 | **New task** with a past date | The validation message "cannot be in the past" = acceptance criterion AC-03.3. | Acceptance criteria |
 | 4:20 | **Calendar** → *Add to my calendar (.ics)* | "No notification server needed: deadlines go into Google/Outlook with a reminder the day before." | ADR-0004 |
 | 5:00 | **anna's window** | Anna sees only her own task. Copy the address of one of demo's tasks (e.g. `/tasks/23/`; ids change after every `seed_demo`) from the first window into anna's window → 404: the task exists, it just isn't hers. | Data isolation |
 | 5:30 | **Admin panel** | The administrator role (persona Ewa). | US-13 |
-| 6:00 | **GitHub**: Actions tab | Lint → tests on 3 Python versions → MySQL → browser E2E; coverage 98 %. "No merge without green CI." | CI/CD, DoD |
+| 6:00 | **GitHub**: pull request #23 and the Actions tab | My CP-007 pull request: 6 green checks, then merged; US-14 moved to *Done* on the board. Actions: lint → tests on 3 Python versions → MySQL → browser E2E. "No merge without green CI." | CI/CD, DoD, Kanban |
 | 6:45 | **Repository docs/** | `docs/README.md` concept index → one change proposal → the traceability matrix. | Spec-first loop |
 | 7:20 | AI log | "AI generated most of the code. I logged every use, verified everything with tests, and here is what it got wrong." | GenAI (W10) |
 | 7:50 | Close | "The MVP is done; next sprint I act on your feedback as the client." | Scrum |
